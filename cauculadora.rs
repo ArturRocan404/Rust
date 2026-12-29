@@ -21,6 +21,16 @@ fn main(){
         .expect("Falha ao ler a operação");
     let operacao = operacao.trim();
     
+    if operacao == "!"{
+        if num1 < 0.0{
+            eprintln!("Erro: Fatorial de negativos.");
+        } else if num1 > 34.0 {
+            eprintln!("Erro: Fatorial muito grande.")
+        }
+        println!("Digite zero no proximo campo.")
+
+    }
+
     println!("Digite o segundo número:");
     let mut entrada2 = String::new();
     io::stdin()
@@ -44,8 +54,33 @@ fn main(){
             let resultado = num1/num2;
             println!("O resultado: {}", resultado);
         }
-    }else {
-        eprintln!("Erro: Operação inválida, tente novamente seguindo: \n Soma: + \n Subtração: - \n Multiplicação: * \n Divisão: /")
+    } else if operacao == "**"{
+        let resultado = num1.powf(num2);
+        println!("O resultado: {}", resultado);
+    } else if operacao == "rr"{
+        let resultado = num1.powf(1.0/num2);
+        println!("O resultado: {}", resultado);
+    } else if operacao == "%"{
+        let resultado = num1%num2;
+        println!("O resultado: {}", resultado);
+    } else if operacao == "!" {
+        
+        let mut aux = 1;
+        for i in 1..= (num1.trunc() as u128) {
+            aux = aux*i;
+        }
+        let resultado = aux;
+        println!("O resultado: {}", resultado);
+    } else {
+        eprintln!("Erro: Operação inválida, tente novamente seguindo:
+        \n Soma: +
+        \n Subtração: -
+        \n Multiplicação: *
+        \n Divisão: /
+        \n Potenciação: **
+        \n Raiz: r
+        \n Resto: %
+        \n Fatorial: !");
     }
     
 }
