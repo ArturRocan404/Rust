@@ -25,10 +25,12 @@ fn main(){
         if operacao == "!"{
             if num1 < 0.0{
                 eprintln!("Erro: Fatorial de negativos.");
+                continue
             } else if num1 > 34.0 {
-                eprintln!("Erro: Fatorial muito grande.")
+                eprintln!("Erro: Fatorial muito grande.");
+                continue
             }
-            println!("Digite zero no proximo campo.")
+            println!("Digite zero no proximo campo.");
 
         }
 
